@@ -1,0 +1,346 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0a1929 0%, #1a3a6c 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* 星空背景效果 */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #eee, rgba(255,255,255,0)),
+        radial-gradient(2px 2px at 40px 70px, #fff, rgba(255,255,255,0)),
+        radial-gradient(1px 1px at 90px 40px, #fff, rgba(255,255,255,0)),
+        radial-gradient(1px 1px at 130px 80px, #fff, rgba(255,255,255,0)),
+        radial-gradient(2px 2px at 160px 30px, #fff, rgba(255,255,255,0)),
+        radial-gradient(1px 1px at 200px 70px, #fff, rgba(255,255,255,0)),
+        radial-gradient(2px 2px at 240px 40px, #fff, rgba(255,255,255,0)),
+        radial-gradient(1px 1px at 280px 80px, #fff, rgba(255,255,255,0)),
+        radial-gradient(2px 2px at 320px 30px, #fff, rgba(255,255,255,0)),
+        radial-gradient(1px 1px at 360px 70px, #fff, rgba(255,255,255,0)),
+        radial-gradient(2px 2px at 400px 40px, #fff, rgba(255,255,255,0)),
+        radial-gradient(1px 1px at 440px 80px, #fff, rgba(255,255,255,0)),
+        radial-gradient(2px 2px at 480px 30px, #fff, rgba(255,255,255,0)),
+        radial-gradient(1px 1px at 520px 70px, #fff, rgba(255,255,255,0)),
+        radial-gradient(2px 2px at 560px 40px, #fff, rgba(255,255,255,0)),
+        radial-gradient(1px 1px at 600px 80px, #fff, rgba(255,255,255,0));
+    background-size: 600px 100px;
+    animation: twinkle 15s linear infinite;
+}
+
+@keyframes twinkle {
+    0% { background-position: 0 0; }
+    100% { background-position: 600px 100px; }
+}
+
+/* 容器样式 */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 标题样式 */
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    text-align: center;
+    margin: 80px 0 40px 0;
+    color: #ffd700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    opacity: 0;
+    animation: fadeIn 2s forwards 0.5s;
+}
+
+/* 开场动画 */
+.opening-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    background: rgba(10, 25, 41, 0.9);
+    animation: fadeOut 3s forwards 3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; display: none; }
+}
+
+/* 活动区域样式 */
+section {
+    margin: 40px 0;
+    padding: 20px;
+    background: rgba(26, 58, 108, 0.3);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #ffd700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* 邀请语部分 */
+.invitation-section h2 {
+    color: #ffd700;
+    font-size: 1.8rem;
+}
+
+.invitation-section p {
+    font-size: 1.2rem;
+    text-align: center;
+    color: #e0f7fa;
+}
+
+/* 时间轴样式 */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    background: rgba(26, 58, 108, 0.4);
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.timeline-item:hover {
+    transform: translateY(-5px);
+    background: rgba(26, 58, 108, 0.6);
+}
+
+.timeline-icon {
+    font-size: 2rem;
+    min-width: 50px;
+    text-align: center;
+}
+
+.timeline-content h3 {
+    color: #ffd700;
+    margin-bottom: 5px;
+    font-size: 1.3rem;
+}
+
+.timeline-content p {
+    margin: 0;
+    font-size: 1rem;
+    color: #e0f7fa;
+}
+
+/* 着装建议样式 */
+.dress-code-section {
+    text-align: center;
+}
+
+.dress-code-section h2 {
+    color: #ffd700;
+}
+
+.dress-code-section p {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.color-palette {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.color-item {
+    width: 80px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: #000;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 交通指引样式 */
+.transportation-section {
+    text-align: left;
+}
+
+.transportation-section p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* RSVP按钮样式 */
+.rsvp-section {
+    text-align: center;
+}
+
+.rsvp-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    min-width: 180px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-yes {
+    background: linear-gradient(45deg, #ffd700, #ff9800);
+    color: #0a1929;
+}
+
+.btn-no {
+    background: linear-gradient(45deg, #1a3a6c, #0d2b5a);
+    color: white;
+}
+
+/* 底部样式 */
+.footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: #e0f7fa;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 彩色纸屑效果 */
+.confetti {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ffd700;
+    opacity: 0.8;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+        margin: 60px 0 30px 0;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    section {
+        margin: 25px 0;
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    .timeline-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .rsvp-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 80%;
+        max-width: 250px;
+    }
+
+    .color-palette {
+        flex-wrap: wrap;
+    }
+
+    .color-item {
+        width: 70px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+}
